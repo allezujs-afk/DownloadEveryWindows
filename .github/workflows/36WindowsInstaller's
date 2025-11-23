@@ -1,37 +1,245 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Download File</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f2f2f2;
-            text-align: center;
-            padding-top: 100px;
-        }
-        a.download-btn {
-            display: inline-block;
-            padding: 15px 25px;
-            background-color: #3498db;
-            color: #fff;
-            text-decoration: none;
-            font-size: 20px;
-            border-radius: 5px;
-        }
-        a.download-btn:hover {
-            background-color: #2980b9;
-        }
-    </style>
-</head>
-<body>
+@echo wyłącz
+czas importu
+importuj losowo
+importuj os
+z daty i godziny importuj datę i godzinę
 
-    <h1>Download File</h1>
-    <p>Click the button below to download:</p>
+klasa EveryWindowsInstaller:
+    def __init__(self):
+        self.windows_versions = {
+            1: „Windows 1.0 (1985)",
+            2: „Windows 2.0 (1987)",
+            3: „Windows 3.0 (1990)",
+            4: „Windows 3.1 (1992)",
+            5: „Windows 95",
+            6: „Windows 98",
+            7: „Windows ME",
+            8: „Windows 2000",
+            9: „Windows XP Home”,
+            10: „Windows XP Professional”,
+            11: „Windows Vista Home Basic”,
+            12: „Windows Vista Home Premium”,
+            13: „Windows Vista Business”,
+            14: „Windows Vista Ultimate”,
+            15: „Windows 7 Home Basic”,
+            16: „Windows 7 Home Premium”,
+            17: „Windows 7 Professional”,
+            18: „Windows 7 Ultimate”,
+            19: „Windows 8",
+            20: „Windows 8 Pro",
+            21: „Windows 8.1",
+            22: „Windows 8.1 Pro",
+            23: „Windows 10 Home",
+            24: „Windows 10 Pro",
+            25: „Edukacja Windows 10",
+            26: „Windows 10 Enterprise”,
+            27: „Windows 11 Home",
+            28: „Windows 11 Pro",
+            29: „Edukacja Windows 11",
+            30: „Windows 11 Enterprise”,
+            31: „Windows Server 2003",
+            32: „Windows Server 2008",
+            33: „Serwer Windows 2012",
+            34: „Serwer Windows 2016",
+            35: „Windows Server 2019”,
+            36: „Serwer Windows 2022”
+        }
+        
+        # Kody kolorów
+        self.RED = '\033[91m'
+        self.GREEN = '\033[92m'
+        self.YELLOW = '\033[93m'
+        self.BLUE = '\033[94m'
+        self.RESET = '\033[0m'
+        
+    def clear_screen(self):
+        os.system('cls' jeśli os.name == 'nt' w przeciwnym razie 'clear')
+    
+    def print_red(self, tekst):
+        print(f"{self.RED}{text}{self.RESET}")
+    
+    def print_green(self, tekst):
+        print(f"{self.GREEN}{text}{self.RESET}")
+    
+    def print_yellow(self, tekst):
+        print(f"{self.YELLOW}{text}{self.RESET}")
+    
+    def print_blue(self, tekst):
+        print(f"{self.BLUE}{text}{self.RESET}")
+    
+    def print_warning(self):
+        self.print_yellow("╔══════════════════════════════════════════════════════════╗")
+        self.print_yellow("║ OSTRZEŻENIE: PLIK ISO ║")
+        self.print_yellow("╠══════════════════════════════════════════════════════════╣")
+        self.print_yellow("║ Jeśli chcesz zainstalować inny system operacyjny, którego potrzebujesz ║")
+        self.print_yellow("║, aby zainstalować \"Rufus\" z GitHub.                         ║")
+        self.print_yellow("║ Potrzebujesz dysku flash o pojemności minimum 16 GB.                        ║")
+        self.print_yellow("╚══════════════════════════════════════════════════════════╝")
+        drukuj()
+    
+    def print_header(self):
+        self.print_red(„=" * 60)
+        self.print_red("INSTALATOR SYSTEMU MICROSOFT WINDOWS")
+        self.print_red(„=" * 60)
+        drukuj()
+    
+    def show_windows_list(self):
+        self.print_red("Dostępne wersje systemu Windows:")
+        self.print_red(„-" * 40)
+        dla klucza, wartość w self.windows_versions.items():
+            self.print_red(f"{klucz:2d}. {wartość}")
+        self.print_red(„-" * 40)
+        drukuj()
+    
+    def simulate_loading(self, message, duration=2):
+        print(f"{self.RED}{message}", end="", flush=True)
+        dla _ w zakresie (3):
+            czas.sen(czas trwania/3)
+            print(f"{self.RED}.", end="", flush=True)
+        print(f"{self.GREEN} ✓{self.RESET}")
+        czas.sen(0,5)
+    
+    def simulate_progress_bar(self, total_time=25):
+        kroki = 100
+        opóźnienie = całkowity_czas / kroki # 0,25 s na 1%
+        
+        dla i w zakresie (kroki + 1):
+            procent = i
+            długość_słupka = 40
+            filled_length = int(bar_length * i // 100)
+            bar = '█' * wypełniona_długość + '░' * (długość_baru - wypełniona_długość)
+            
+            wiadomości_statusowe = [
+                „Kopiowanie plików systemowych...",
+                „Konfigurowanie rejestru...",
+                „Instalowanie sterowników...",
+                „Tworzenie konta użytkownika...",
+                „Optymalizacja wydajności...",
+                „Aktualizacja komponentów...",
+                „Konfigurowanie zabezpieczeń...",
+                „Instalowanie.NET Framework...",
+                „Przygotowywanie pulpitu...",
+                „Finalizacja instalacji...”
+            ]
+            
+            jeśli i % 10 == 0 i i < 100:
+                bieżąca_wiadomość = random.choice(wiadomości_statusu)
+                print(f"\r{self.RED}[{bar}] {procent:3d}% - {bieżąca_wiadomość}{self.RESET}", end="", flush=True)
+            w przeciwnym razie:
+                print(f"\r{self.RED}[{bar}] {procent:3d}%{self.RESET}", end="", flush=True)
+            
+            czas.sen(opóźnienie)
+        
+        print(f"\r{self.GREEN}[{'█' * bar_length}] 100% - Instalacja zakończona!  {self.RESET}")
+    
+    def simulate_installation(self, windows_version):
+        self.clear_screen()
+        self.print_header()
+        
+        self.print_red(f"Rozpoczęcie instalacji: {self.windows_versions[windows_version]}")
+        self.print_red(f"Czas rozpoczęcia: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+        drukuj()
+        
+        # Symulacja przygotowania
+        kroki = [
+            „Wymagania systemu kontroli",
+            „Weryfikacja plików instalacyjnych”,
+            „Tworzenie partycji systemowej”,
+            „Inicjowanie instalatora”,
+            „Ładowanie komponentów”
+        ]
+        
+        krok po kroku:
+            self.simulate_loading(krok, 1)
+        
+        self.print_red("\nRozpoczęcie instalacji systemu Windows...")
+        drukuj()
+        
+        # Główna instalacja z paskim postępu
+        self.simulate_progress_bar(25) # 25 sekund = 100% przy 0,25 s na 1%
+        
+        drukuj(„\n")
+        
+        # Bez komunikatu o udanej instalacji - od razu pokazujemy brzed
+        czas.sen(2)
+        drukuj(„\n")
+        self.print_red(„=" * 60)
+        self.print_red("BŁĄD: Plik ISO nie został zainstalowany")
+        self.print_red(„=" * 60)
+        self.print_yellow("\nMożliwe przyczyny:")
+        self.print_yellow("• Uszkodzony nośnik instalacyjny")
+        self.print_yellow("• Niewystarczająca ilość miejsca na dysku")
+        self.print_yellow("• Problemy ze zgodnością sprzętu")
+        self.print_yellow("• Problemy z łącznością sieciową")
+        drukuj()
+        
+        # Opcja Spróbuj ponownie zamiast Naciśnij Enter, aby kontynuować
+        self.print_red(„1. Spróbuj jeszcze raz")
+        self.print_red(„2. Powrót do menu")
+        drukuj()
+        
+        podczas gdy Prawda:
+            retry_choice = input(f"{self.RED}Wybierz opcję (1-2): {self.RESET}")
+            jeśli retry_choice == '1':
+                zwróć 'ponownie spróbuj'
+            elif retry_choice == '2':
+                zwróć 'menu'
+            w przeciwnym razie:
+                self.print_yellow("Nieprawidłowy wybór! Proszę wybrać 1 lub 2.")
+    
+    def run(self):
+        # Wyświetł ostrzeżenie na początku
+        self.clear_screen()
+        self.print_warning()
+        input(f"{self.YELLOW}Naciśnij Enter, aby kontynuować...{self.RESET}")
+        
+        bieżący_wybór = Brak
+        podczas gdy Prawda:
+            self.clear_screen()
+            self.print_header()
+            self.show_windows_list()
+            
+            spróbuj:
+                jeśli current_choice jest None:
+                    choice = input(f"{self.RED}Wybierz numer wersji systemu Windows do zainstalowania (0 do wyjścia): {self.RESET}")
+                w przeciwnym razie:
+                    wybór = str(bieżący_wybór)
+                
+                jeśli wybór == '0':
+                    self.print_yellow("Instalacja anulowana.")
+                    przerwa
+                
+                choice_num = int(wybór)
+                jeśli choice_num w self.windows_versions:
+                    self.print_red(f"\nWybrano: {self.windows_versions[choice_num]}")
+                    confirm = input(f"{self.RED}Czy na pewno chcesz kontynuować instalację? (T/N): {self.RESET}")
+                    
+                    jeśli confirm.lower() w ['y', 'tak']:
+                        wynik = self.simulate_installation(choice_num)
+                        jeśli wynik == 'ponowna próba':
+                            # Kontynuuj z tym sam wyborem Windows
+                            kontynuować
+                        wynik elif == 'menu':
+                            # Wróć do menu głownego
+                            bieżący_wybór = Brak
+                            kontynuować
+                    w przeciwnym razie:
+                        self.print_yellow("Instalacja anulowana.")
+                        czas.sen(1)
+                        bieżący_wybór = Brak
+                w przeciwnym razie:
+                    self.print_yellow("Nieprawidłowy wybór! Proszę wybrać numer z listy.")
+                    czas.sen(2)
+                    bieżący_wybór = Brak
+            
+            z wyjątkiem ValueError:
+                self.print_yellow("Podaj prawidłowy numer!")
+                czas.sen(2)
+                bieżący_wybór = Brak
+            z wyjątkiem KeyboardInterrupt:
+                self.print_red("\n\nInstalacja przerwana przez użytkownika.")
+                przerwa
 
-    <a class="download-btn" href="https://www.mediafire.com/file/dwz9z5kjzinx9oe/36Windows_Installer.py/file" target="_blank">
-        Download from MediaFire
-    </a>
-
-</body>
-</html>
+jeśli __name__ == "__main__":
+    instalator = EveryWindowsInstaller()
+    instalator.run()
